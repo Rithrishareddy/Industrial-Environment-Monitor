@@ -74,19 +74,6 @@ An external interrupt switch allows the user to modify RTC information using a m
   <img src="Hardware_Images/block_dagram.jpeg" alt="System Block Diagram" width="750">
 </p>
 
-```mermaid
-flowchart LR
-    LM35[LM35 Sensor] --> ADC[ADC]
-    ADC --> MCU[LPC2148]
-    RTC[Internal RTC] --> MCU
-    KP[4x4 Keypad] --> MCU
-    SW[Interrupt Switch] --> MCU
-    MCU --> LCD[16x2 LCD]
-    MCU --> BUZ[Buzzer]
-    MCU --> UART[UART0]
-    UART --> PC[Serial Terminal]
-```
-
 ---
 
 ## 🔌 Circuit Diagram
@@ -111,27 +98,6 @@ The circuit diagram represents the interfacing of the LPC2148 microcontroller wi
 8. Transmit temperature information with date and time through UART.
 9. Enter RTC editing mode whenever the configuration switch is pressed.
 10. Repeat the monitoring process continuously.
-
----
-
-## 🔄 System Flowchart
-
-```mermaid
-flowchart TD
-    A[Power ON] --> B[Initialize Peripherals]
-    B --> C[Read Temperature and RTC]
-    C --> D[Update LCD]
-    D --> E{Temperature exceeds limit?}
-    E -->|Yes| F[Activate Buzzer]
-    E -->|No| G[Normal Monitoring]
-    F --> H[UART Data Reporting]
-    G --> H
-    H --> I{Edit mode requested?}
-    I -->|Yes| J[RTC Configuration Menu]
-    J --> K[Update RTC Information]
-    K --> C
-    I -->|No| C
-```
 
 ---
 
@@ -330,7 +296,9 @@ The received information can be captured using a serial terminal for further ana
 
 ### UART Log File
 
-📄 [View UART Data Log](Hardware_Images/uart_log.txt)
+The uploaded UART data log is available in the Hardware_Images folder.
+
+📄 **[View UART Data Log](Hardware_Images/uart_log.txt)**
 
 ---
 
@@ -410,7 +378,7 @@ The LCD is designed to display:
 
 The uploaded UART log file is available for reference.
 
-📄 [View UART Log File](Hardware_Images/uart_log.txt)
+📄 **[View UART Serial Terminal Log](Hardware_Images/uart_log.txt)**
 
 ### Temperature Alert
 
