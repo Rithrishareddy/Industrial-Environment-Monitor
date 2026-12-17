@@ -1,4 +1,6 @@
+
 # Industrial-Environment-Monitor
+
 Industrial Environmental Monitoring and Data Logging System using ARM7 LPC2148 and Embedded C.
 
 # 🏭 Industrial Environmental Monitoring System
@@ -66,6 +68,12 @@ An external interrupt switch allows the user to modify RTC information using a m
 
 ## 🧩 System Architecture
 
+### Block Diagram
+
+<p align="center">
+  <img src="Hardware_Images/block_dagram.jpeg" alt="System Block Diagram" width="750">
+</p>
+
 ```mermaid
 flowchart LR
     LM35[LM35 Sensor] --> ADC[ADC]
@@ -78,6 +86,16 @@ flowchart LR
     MCU --> UART[UART0]
     UART --> PC[Serial Terminal]
 ```
+
+---
+
+## 🔌 Circuit Diagram
+
+<p align="center">
+  <img src="Hardware_Images/circuit.jpeg" alt="Circuit Diagram" width="800">
+</p>
+
+The circuit diagram represents the interfacing of the LPC2148 microcontroller with the temperature sensor, LCD, keypad, buzzer and external interrupt switch.
 
 ---
 
@@ -310,6 +328,10 @@ Date: 01/12/2026 Time: 12:33:00 Temperature: 31.2 C
 
 The received information can be captured using a serial terminal for further analysis.
 
+### UART Log File
+
+📄 [View UART Data Log](Hardware_Images/uart_log.txt)
+
 ---
 
 ## 🧠 Firmware Modules
@@ -342,8 +364,12 @@ Industrial-Environment-Monitor/
 ├── include/
 │   └── Header files and macro definitions
 │
-├── docs/
-│   └── Hardware images and output screenshots
+├── Hardware_Images/
+│   ├── .gitkeep
+│   ├── block_dagram.jpeg
+│   ├── circuit.jpeg
+│   ├── harware.jpeg
+│   └── uart_log.txt
 │
 └── README.md
 ```
@@ -352,35 +378,43 @@ Industrial-Environment-Monitor/
 
 ## 📸 Hardware Setup
 
-Hardware setup photographs will be added to the docs folder.
+### Industrial Environmental Monitoring System
 
-<!--
-![Hardware Setup](docs/hardware_setup.jpg)
--->
+<p align="center">
+  <img src="Hardware_Images/harware.jpeg" alt="Industrial Environmental Monitoring Hardware Setup" width="750">
+</p>
+
+<p align="center">
+  <i>Hardware implementation using the LPC2148 ARM7 microcontroller.</i>
+</p>
 
 ---
 
 ## 📷 Project Results
 
+### Hardware Implementation
+
+The hardware setup demonstrates the integration of the LPC2148 microcontroller with the required monitoring and control peripherals.
+
 ### LCD Output
 
-<!--
-![LCD Output](docs/lcd_output.jpg)
--->
+The LCD is designed to display:
+
+- Current temperature.
+- Real-time clock information.
+- Date and weekday.
+- RTC configuration menu.
+- Input validation messages.
 
 ### UART Serial Terminal Output
 
-<!--
-![UART Output](docs/uart_output.png)
--->
+The uploaded UART log file is available for reference.
+
+📄 [View UART Log File](Hardware_Images/uart_log.txt)
 
 ### Temperature Alert
 
-<!--
-![Temperature Alert](docs/temperature_alert.jpg)
--->
-
-Actual hardware photographs and test results will be added after documentation is collected.
+The buzzer is designed to provide an audible warning whenever the measured temperature exceeds the specified limit.
 
 ---
 
